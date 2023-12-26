@@ -1,0 +1,35 @@
+---
+- name: "Set /etc/localtime"
+  ansible.builtin.file:
+    src: "/usr/share/zoneinfo/{{ timezone }}"
+    dest: /etc/localtime
+    owner: root
+    group: "{{ root_group }}"
+    state: link
+    force: true
+  become: true
+  tags:
+    - conf
+
+- name: "Set /etc/timezone (Debian)"
+  ansible.builtin.template:
+    src: etc/timezone.j2
+    dest: /etc/timezone
+    owner: root
+    group: root
+    mode: '0644'
+  when: ansible_distribution == 'Debian'
+  notify: "Update tzdata debian"
+  become: true
+  tags:
+    - conf
+
+# ne semble pas necessaire
+# - name: set /etc/timezone (FreeBSD)
+#   template: src=etc/timezone.j2 dest=/etc/timezone owner=root group=root mode=0644
+#   when: "'{{ ansible_distribution }}' == 'FreeBSD'"
+#   notify: "Update tzdata freebsd"
+#   become: yes
+#   tags:
+#     - timezone
+#     - conf

@@ -1,0 +1,8 @@
+---
+- name: "Update tzdata debian"
+  ansible.builtin.command: /usr/sbin/dpkg-reconfigure --frontend noninteractive tzdata
+  become: true
+
+- name: "Update tzdata freebsd"
+  ansible.builtin.command: /usr/sbin/TODO
+  become: true
